@@ -561,6 +561,7 @@ function arrancar() {
     $('#cartaTitulo').textContent = D.cartaFinal.titulo || '';
     $('#cartaFirma').textContent = D.cartaFinal.firma || '';
   }
+  $('.cal-pie').replaceChildren(`Cada día ${textoHora} se abre una puertita nueva ✨`, el('br'), 'Las que ya abriste las puedes volver a ver cuando quieras.');
   pintarCabecera();
   prepararModoPrueba();
   cielo();
