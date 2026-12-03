@@ -11,8 +11,10 @@ export const ICONOS = {
   quiz: '❓', memorama: '🧩', mensaje: '💌', planes: '🗓️', ramo: '🌹'
 };
 
-/* ---------- guardar el progreso en el celular ---------- */
-const PREFIJO = 'adviento:';
+/* ---------- guardar el progreso en la computadora ---------- */
+// En el "modo tú" (tu enlace secreto) el progreso se guarda aparte:
+// lo que abras o canjees ahí no se mezcla con la vista de ella.
+const PREFIJO = window.VER_TODO === true ? 'adviento-tu:' : 'adviento:';
 export function leer(clave, porDefecto) {
   try {
     const v = localStorage.getItem(PREFIJO + clave);
@@ -28,7 +30,7 @@ export function guardar(clave, valor) {
 }
 export function limpiar() {
   // borra el progreso, pero no la llave del candado ni el "modo tú"
-  const conservar = [PREFIJO + 'llave', PREFIJO + 'yo'];
+  const conservar = ['adviento:llave', 'adviento:yo'];
   Object.keys(localStorage).filter((k) => k.startsWith(PREFIJO) && !conservar.includes(k)).forEach((k) => localStorage.removeItem(k));
 }
 

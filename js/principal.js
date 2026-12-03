@@ -59,13 +59,16 @@ const apertura = (n) => new Date(ANIO, 11, n, HORA);
 const abiertaDeVerdad = (n) => hoy() >= apertura(n); // como la ve ella
 const abierta = (n) => VER_TODO || abiertaDeVerdad(n);
 
-/* ---------- progreso guardado en su celular ---------- */
+/* ---------- progreso guardado en su computadora ---------- */
 const vistas = new Set(leer('vistas', []));
 function marcarVista(n) {
   if (vistas.has(n)) return;
   vistas.add(n);
   guardar('vistas', [...vistas]);
 }
+// Los vales que ya salieron: de puertas que ya abrió Y cuyo día ya llegó
+// (un vale del día 8 no aparece antes del 8, pase lo que pase).
+const valesSalidos = () => new Set([...vistas].filter((n) => abierta(n)));
 
 /* ---------- música ----------
    En el calendario suena la música navideña (musicaFondo).
@@ -150,7 +153,7 @@ function crearPuertas() {
     el('span', { class: 'mis-vales-icono', text: '🎟️' }),
     el('span', { text: 'Mis vales' }),
     el('b', { class: 'mis-vales-cuenta', id: 'cuentaVales' }));
-  vales.addEventListener('click', () => mostrarHoja('Para cuando quieras', vistaVales(D, vistas)));
+  vales.addEventListener('click', () => mostrarHoja('Para cuando quieras', vistaVales(D, valesSalidos())));
   cont.append(vales);
   pintarPuertas();
 }
@@ -175,7 +178,8 @@ function pintarPuertas() {
       detras.classList.add('con-foto');
     }
   });
-  const nVales = (D.dias || []).filter((d) => d.tipo === 'vale' && vistas.has(Number(d.dia))).length;
+  const salidos = valesSalidos();
+  const nVales = (D.dias || []).filter((d) => d.tipo === 'vale' && salidos.has(Number(d.dia))).length;
   const cuenta = $('#cuentaVales');
   if (cuenta) cuenta.textContent = nVales ? String(nVales) : '';
 }
@@ -483,7 +487,7 @@ function prepararModoTu() {
   banda.replaceChildren(
     el('strong', { text: '👀 Modo tú' }),
     el('p', { text: `Aquí ves todas las puertas abiertas. Ella las ve día por día: cada una se abre su día ${textoHora}.` }),
-    el('p', { class: 'banda-sub', text: 'Lo que abras aquí no cambia nada en su computadora.' }),
+    el('p', { class: 'banda-sub', text: 'Lo que abras o canjees aquí se guarda aparte: no cambia nada en su computadora ni se mezcla con la vista de ella.' }),
     el('button', {
       class: 'boton-chico', type: 'button', text: '🚪 Salir del modo tú (verlo como ella)',
       onclick: () => { localStorage.removeItem('adviento:yo'); location.reload(); }
